@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معًا من أجل بيئة أفضل</title>
+  <style>
+    :root {
+      --green: #176b4b;
+      --green-dark: #104b37;
+      --mint: #eaf5ee;
+      --cream: #fbfaf5;
+      --text: #20342b;
+      --muted: #617168;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(20, 70, 48, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Tahoma, Arial, sans-serif;
+      background: var(--cream); color: var(--text); line-height: 1.9;
+    }
+    header {
+      background: rgba(255,255,255,.94); position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 15px rgba(0,0,0,.06);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { color: var(--green); font-weight: 800; font-size: 1.2rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: var(--text); text-decoration: none; font-size: .95rem; font-weight: 700; }
+    nav a:hover { color: var(--green); }
+    .hero {
+      background: linear-gradient(115deg, rgba(12,66,45,.90), rgba(24,112,76,.78)),
+      url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85') center/cover;
+      color: white; min-height: 470px; display: grid; place-items: center; text-align: center; padding: 70px 22px;
+    }
+    .hero-content { max-width: 780px; }
+    .eyebrow { color: #c9f1d5; font-weight: 700; letter-spacing: .5px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.35; margin: 10px 0 18px; }
+    .hero p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 26px; }
+    .btn {
+      border: 0; border-radius: 30px; padding: 12px 25px; cursor: pointer;
+      font: inherit; font-weight: 700; transition: .2s; text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: #d7f1df; color: var(--green-dark); }
+    .btn-primary:hover { transform: translateY(-2px); background: white; }
+    .btn-outline { border: 1px solid #d7f1df; color: white; background: transparent; margin-right: 8px; }
+    main { max-width: 1120px; margin: auto; padding: 54px 22px; }
+    section { scroll-margin-top: 85px; margin-bottom: 58px; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-head h2 { color: var(--green-dark); font-size: 2rem; margin: 0 0 7px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .intro {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center;
+      background: white; border-radius: 22px; padding: 28px; box-shadow: var(--shadow);
+    }
+    .intro img { width: 100%; height: 280px; object-fit: cover; border-radius: 16px; }
+    .intro h2 { color: var(--green-dark); margin-top: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: white; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .card-body { padding: 18px 20px 22px; }
+    .card h3 { color: var(--green); margin: 0 0 8px; }
+    .card p { color: var(--muted); margin: 0; }
+    .tips { background: var(--mint); border-radius: 22px; padding: 30px; }
+    .tips ul { margin: 10px 0 0; padding-right: 22px; }
+    .tips li { margin: 8px 0; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); }
+    th, td { padding: 14px 18px; text-align: right; border-bottom: 1px solid #e7eee9; }
+    th { background: var(--green); color: white; }
+    tr:last-child td { border-bottom: 0; }
+    .callout { text-align: center; padding: 35px 22px; border-radius: 22px; background: var(--green-dark); color: white; }
+    .callout h2 { margin: 0 0 8px; }
+    footer { background: #0d3829; color: #e5f2e9; text-align: center; padding: 22px; }
+    #welcomeMessage { margin-top: 14px; font-weight: 700; min-height: 30px; }
+    body.dark { --cream:#14221b; --text:#eaf3ed; --muted:#bdcbc1; --white:#1d3026; --mint:#203c2c; background:#14221b; }
+    body.dark header, body.dark .intro, body.dark .card, body.dark table { background:#1d3026; }
+    body.dark nav a { color:#eaf3ed; }
+    body.dark td { border-color:#344b3d; }
+    body.dark .section-head h2, body.dark .intro h2 { color:#a9dfba; }
+    .top-actions { display:flex; align-items:center; gap:10px; }
+    .theme-btn { background:var(--mint); color:var(--green-dark); padding:8px 13px; border:0; border-radius:20px; cursor:pointer; font:inherit; }
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; }
+      nav { justify-content:center; gap:12px; }
+      .intro { grid-template-columns:1fr; }
+      .cards { grid-template-columns:1fr; }
+      .hero { min-height:420px; }
+      main { padding-top:35px; }
+      th, td { padding:11px 10px; font-size:.92rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">🌿 بيئتنا مسؤوليتنا</div>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#about">عن البيئة</a>
+      <a href="#problems">التحديات</a>
+      <a href="#solutions">الحلول</a>
+      <a href="#tips">نصائح</a>
+    </nav>
+    <div class="top-actions">
+      <button class="theme-btn" id="themeToggle" type="button">الوضع الليلي</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">خطوات صغيرة تصنع فرقًا كبيرًا</div>
+    <h1>معًا من أجل بيئة أنظف ومستقبل أفضل</h1>
+    <p>حماية البيئة ليست مسؤولية جهة واحدة، بل هي واجب نشارك فيه جميعًا من خلال عادات بسيطة تحافظ على موارد كوكبنا.</p>
+    <button class="btn btn-primary" id="welcomeBtn" type="button">ابدأ رحلتك نحو التغيير</button>
+    <a class="btn btn-outline" href="#solutions">اكتشف الحلول</a>
+    <div id="welcomeMessage" aria-live="polite"></div>
+  </div>
+</section>
+
+<main>
+  <section id="about" class="intro">
+    <div>
+      <h2>لماذا نهتم بحماية البيئة؟</h2>
+      <p>البيئة هي المكان الذي نعيش فيه، وتشمل الهواء والماء والتربة والكائنات الحية. عندما نحافظ عليها، نحمي صحتنا ونضمن للأجيال القادمة حقها في حياة آمنة ومتوازنة.</p>
+      <p>ويبدأ التغيير من قرارات يومية مثل ترشيد استهلاك الماء والكهرباء، وتقليل النفايات، وزراعة الأشجار.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=85" alt="منظر طبيعي أخضر وجبال وغابات">
+  </section>
+
+  <section id="problems">
+    <div class="section-head">
+      <h2>أبرز التحديات البيئية</h2>
+      <p>هناك مشكلات تؤثر في توازن الطبيعة وجودة حياة الإنسان.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=900&q=85" alt="دخان المصانع في السماء">
+        <div class="card-body"><h3>تلوث الهواء</h3><p>تزيد عوادم السيارات ودخان المصانع من تلوث الهواء، وقد تؤثر في صحة الإنسان والكائنات الحية.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1484291470158-b8f8d608850d?auto=format&fit=crop&w=900&q=85" alt="مياه ملوثة بالمخلفات">
+        <div class="card-body"><h3>تلوث المياه</h3><p>إلقاء المخلفات في الأنهار والبحار يهدد الكائنات المائية ويقلل من جودة المياه.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=900&q=85" alt="مخلفات بلاستيكية">
+        <div class="card-body"><h3>تراكم النفايات</h3><p>الاستهلاك الزائد واستخدام البلاستيك لمرة واحدة يؤديان إلى زيادة المخلفات وصعوبة التخلص منها.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="solutions">
+    <div class="section-head">
+      <h2>حلول تساعد في حماية كوكبنا</h2>
+      <p>يمكن لكل شخص أن يساهم في التغيير من خلال سلوكيات عملية.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85" alt="نبات أخضر داخل المنزل">
+        <div class="card-body"><h3>زراعة الأشجار</h3><p>تساعد الأشجار على تحسين جودة الهواء وتوفير الظل ودعم التنوع الحيوي.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=85" alt="فرز وإعادة تدوير المخلفات">
+        <div class="card-body"><h3>إعادة التدوير</h3><p>فرز الورق والبلاستيك والمعادن يساعد على تقليل النفايات والاستفادة من الموارد.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1473341304170-971310a4b7a1?auto=format&fit=crop&w=900&q=85" alt="مصادر طاقة نظيفة">
+        <div class="card-body"><h3>ترشيد الطاقة</h3><p>إطفاء الأجهزة غير المستخدمة والاستفادة من الطاقة المتجددة يقللان من الهدر والتلوث.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tips" class="tips">
+    <div class="section-head">
+      <h2>عادات يومية صديقة للبيئة</h2>
+      <p>ابدأ بعادة واحدة، ثم أضف إليها عادة جديدة.</p>
+    </div>
+    <ul>
+      <li>استخدم زجاجة مياه قابلة لإعادة الاستخدام بدلًا من العبوات البلاستيكية.</li>
+      <li>أغلق صنبور المياه أثناء تنظيف الأسنان.</li>
+      <li>افصل الأجهزة والإضاءة عند عدم الحاجة إليها.</li>
+      <li>استخدم حقيبة تسوق قماشية أكثر من مرة.</li>
+      <li>حافظ على نظافة الشوارع والحدائق والأماكن العامة.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>أمثلة على السلوك البيئي الصحيح</h2>
+      <p>مقارنة بسيطة بين العادات اليومية.</p>
+    </div>
+    <table>
+      <thead><tr><th>السلوك غير الصحيح</th><th>البديل الأفضل</th></tr></thead>
+      <tbody>
+        <tr><td>ترك الأنوار مضاءة دون حاجة</td><td>إطفاء الأنوار عند مغادرة الغرفة</td></tr>
+        <tr><td>استخدام أكياس بلاستيكية كثيرة</td><td>استخدام حقيبة قابلة لإعادة الاستخدام</td></tr>
+        <tr><td>إلقاء القمامة في الشارع</td><td>وضع المخلفات في الأماكن المخصصة</td></tr>
+        <tr><td>إهدار المياه</td><td>استخدام المياه باعتدال وإصلاح التسريبات</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="callout">
+    <h2>التغيير يبدأ منك!</h2>
+    <p>اختر اليوم عادة واحدة تساعد بها البيئة، واجعلها جزءًا من حياتك اليومية.</p>
+    <a class="btn btn-primary" href="#about">تعرف أكثر</a>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 بيئتنا مسؤوليتنا — صفحة توعوية لحماية البيئة</p>
+</footer>
+
+<script>
+  document.getElementById('welcomeBtn').addEventListener('click', function () {
+    document.getElementById('welcomeMessage').textContent =
+      'أهلًا بك! يسعدنا أنك اخترت أن تكون جزءًا من التغيير 🌱';
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    document.body.classList.toggle('dark');
+    this.textContent = document.body.classList.contains('dark') ? 'الوضع النهاري' : 'الوضع الليلي';
+  });
+</script>
+</body>
+</html>
